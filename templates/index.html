@@ -1,179 +1,164 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-<title>ExamSense</title>
-
 <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-rel="stylesheet">
+<title>ExamSense</title>
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <div class="hero">
 
-<h1>ExamSense</h1>
+    <h1>ExamSense</h1>
 
-<p>
-AI Powered Exam Analytics & Question Prediction
-</p>
+    <div class="hero-badge">
+        Academic Analytics Platform
+    </div>
 
-
-
-<a
-href="/chat"
-class="btn-analyze w-100 mt-3 text-center text-decoration-none">
-
- Ask ExamSense AI
-
-</a>
-
-
-
+    <p>
+        Analyze trends. Predict questions. Prepare smarter.
+    </p>
 
 </div>
 
-<div class="container">
+<!-- MAIN -->
 
-<div class="glass-card mx-auto main-card">
+<div class="container py-5">
 
-<h3 class="text-center mb-4">
-Choose a Subject
-</h3>
+    <div class="glass-card main-card mx-auto">
 
-<form action="/analyze"
-method="POST">
+        <h2 class="text-center mb-5">
+            Choose a Subject
+        </h2>
 
-<input
-type="hidden"
-name="subject"
-id="subjectInput"
-required>
+        <form action="/analyze" method="POST">
 
-<div class="subject-grid">
+            <input
+                type="hidden"
+                id="subjectInput"
+                name="subject"
+                required>
 
-<div class="subject-btn"
-onclick="selectSubject('daa',this)">
+            <div class="subject-grid">
 
+                <div
+                    class="subject-btn"
+                    onclick="selectSubject('daa',this)">
 
+                    <h5>DAA</h5>
+                    <p>Algorithms</p>
 
-<h5>DAA</h5>
+                </div>
 
-<p>
-Algorithms
-</p>
+                <div
+                    class="subject-btn"
+                    onclick="selectSubject('dbms',this)">
 
-</div>
+                    <h5>DBMS</h5>
+                    <p>Databases</p>
 
-<div class="subject-btn"
-onclick="selectSubject('dbms',this)">
+                </div>
 
+                <div
+                    class="subject-btn"
+                    onclick="selectSubject('coa',this)">
 
+                    <h5>COA</h5>
+                    <p>Architecture</p>
 
-<h5>DBMS</h5>
+                </div>
 
-<p>
-Databases
-</p>
+                <div
+                    class="subject-btn"
+                    onclick="selectSubject('ml',this)">
 
-</div>
+                    <h5>ML</h5>
+                    <p>Machine Learning</p>
 
-<div class="subject-btn"
-onclick="selectSubject('coa',this)">
+                </div>
 
+                <div
+                    class="subject-btn"
+                    onclick="selectSubject('fullstack',this)">
 
+                    <h5>Full Stack</h5>
+                    <p>Web Development</p>
 
-<h5>COA</h5>
+                </div>
 
-<p>
-Architecture
-</p>
+            </div>
 
-</div>
+            <div class="row mt-4">
 
-<div class="subject-btn"
-onclick="selectSubject('ml',this)">
+                <div class="col-md-6 mb-3">
 
+                    <button
+                        type="submit"
+                        class="btn-analyze w-100">
 
+                        📊 Analyze Subject
 
-<h5>ML</h5>
+                    </button>
 
-<p>
-Machine Learning
-</p>
+                </div>
 
-</div>
+                <div class="col-md-6 mb-3">
 
-<div class="subject-btn"
-onclick="selectSubject('fullstack',this)">
+                    <a
+                        href="/chat"
+                        class="btn btn-outline-light w-100 py-3">
 
+                        🤖 AI Study Assistant
 
+                    </a>
 
-<h5>Full Stack</h5>
+                </div>
 
-<p>
-Web Development
-</p>
+            </div>
 
-</div>
+        </form>
 
-</div>
-
-<button
-type="submit"
-class="btn-analyze w-100 mt-4">
-
-Analyze Subject
-
-</button>
-
-</form>
-
-</div>
+    </div>
 
 </div>
 
 <div class="footer">
 
-ExamSense • AI Exam Intelligence Engine
+    ExamSense • Academic Analytics Platform
 
 </div>
 
 <script>
 
-function selectSubject(subject,element){
+function selectSubject(subject, element){
 
-document.getElementById(
-"subjectInput"
-).value = subject;
+    document.getElementById(
+        "subjectInput"
+    ).value = subject;
 
-document
-.querySelectorAll(
-".subject-btn"
-)
-.forEach(card => {
+    document
+        .querySelectorAll(".subject-btn")
+        .forEach(card => {
+            card.classList.remove(
+                "selected"
+            );
+        });
 
-card.classList.remove(
-"selected"
-);
-
-});
-
-element.classList.add(
-"selected"
-);
-
+    element.classList.add(
+        "selected"
+    );
 }
 
 </script>
